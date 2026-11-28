@@ -8,7 +8,7 @@ class Router
 {
     public function __construct(private TarefaService $service) {}
 
-    public function handle(string $metodo, string $caminho, array $corpo = []): array
+    public function handle(string $metodo, string $caminho, array $corpo = [], array $query = []): array
     {
         try {
             if ($caminho === '/health' && $metodo === 'GET') {
@@ -17,7 +17,8 @@ class Router
 
             if ($caminho === '/tarefas') {
                 if ($metodo === 'GET') {
-                    return [200, $this->service->listar()];
+                    $concluida = isset($query['concluida']) ? $query['concluida'] === '1' : null;
+                    return [200, $this->service->listar($concluida)];
                 }
                 if ($metodo === 'POST') {
                     $tarefa = $this->service->criar($corpo);

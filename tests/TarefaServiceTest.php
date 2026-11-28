@@ -40,4 +40,16 @@ class TarefaServiceTest extends TestCase
     {
         $this->assertFalse($this->service->excluir(999));
     }
+
+    public function testListarSomenteConcluidas(): void
+    {
+        $this->service->criar(['titulo' => 'Pendente']);
+        $feita = $this->service->criar(['titulo' => 'Feita']);
+        $this->service->atualizar($feita['id'], ['titulo' => 'Feita', 'concluida' => true]);
+
+        $concluidas = $this->service->listar(true);
+
+        $this->assertCount(1, $concluidas);
+        $this->assertSame('Feita', $concluidas[0]['titulo']);
+    }
 }

@@ -8,9 +8,17 @@ class TarefaService
 {
     public function __construct(private PDO $pdo) {}
 
-    public function listar(): array
+    public function listar(?bool $concluida = null): array
     {
-        return $this->pdo->query('SELECT * FROM tarefas ORDER BY id')->fetchAll();
+        // sem filtro: devolve todas
+        if ($concluida === null) {
+            return $this->pdo->query('SELECT * FROM tarefas ORDER BY id')->fetchAll();
+        }
+
+        // com filtro: só concluídas (1) ou só pendentes (0)
+        $st = $this->pdo->prepare('SELECT * FROM tarefas WHERE concluida = ? ORDER BY id');
+        $st->execute([$concluida ? 1 : 0]);
+        return $st->fetchAll();
     }
 
     public function buscar(int $id): ?array
