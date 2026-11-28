@@ -25,6 +25,8 @@ class Router
                     Logger::info("Tarefa criada: id {$tarefa['id']}");
                     return [201, $tarefa];
                 }
+                // NOVO: a rota existe, mas o método não é aceito nela
+                return [405, ['erro' => 'Método não permitido']];
             }
 
             if (preg_match('#^/tarefas/(\d+)$#', $caminho, $m)) {
@@ -46,6 +48,8 @@ class Router
                     }
                     return $naoEncontrada;
                 }
+                // NOVO: a rota existe, mas o método não é aceito nela
+                return [405, ['erro' => 'Método não permitido']];
             }
 
             return [404, ['erro' => 'Rota não encontrada']];
