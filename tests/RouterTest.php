@@ -34,4 +34,16 @@ class RouterTest extends TestCase
         [$status] = $this->router->handle('GET', '/tarefas/999');
         $this->assertSame(404, $status);
     }
+
+    public function testFiltroConcluidasPelaUrl(): void
+    {
+        $this->router->handle('POST', '/tarefas', ['titulo' => 'Pendente']);
+        [, $feita] = $this->router->handle('POST', '/tarefas', ['titulo' => 'Feita']);
+        $this->router->handle('PUT', '/tarefas/' . $feita['id'], ['titulo' => 'Feita', 'concluida' => true]);
+
+        [$status, $dados] = $this->router->handle('GET', '/tarefas', [], ['concluida' => '1']);
+
+        $this->assertSame(200, $status);
+        $this->assertCount(1, $dados);
+    }
 }

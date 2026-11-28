@@ -11,7 +11,7 @@ $corpo   = json_decode(file_get_contents('php://input'), true);
 $corpo   = is_array($corpo) ? $corpo : [];
 
 $router = new Router(new TarefaService(Database::conectar()));
-[$status, $dados] = $router->handle($metodo, $caminho, $corpo);
+[$status, $dados] = $router->handle($metodo, $caminho, $corpo, $_GET);
 
 http_response_code($status);
 header('Content-Type: application/json; charset=utf-8');
