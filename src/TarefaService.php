@@ -50,6 +50,9 @@ class TarefaService
     {
         $titulo = trim($titulo);
 
+        if ($titulo === '') {
+            throw new InvalidArgumentException('O título é obrigatório');
+        }
 
         if (mb_strlen($titulo) > 100) {
             throw new InvalidArgumentException('O título deve ter no máximo 100 caracteres');
@@ -62,3 +65,4 @@ class TarefaService
         return $titulo;
     }
 }
+
