@@ -1,7 +1,9 @@
 {
   "name": "grupo/api-tarefas-php",
   "description": "API REST de tarefas em PHP",
-  "type": "project",
+  
+"type": "project",
+  "license": "proprietary",
   "require": {
     "php": ">=8.3",
     "ext-pdo": "*",

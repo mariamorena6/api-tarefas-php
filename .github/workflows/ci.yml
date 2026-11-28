@@ -1,0 +1,49 @@
+name: CI - API Tarefas PHP
+
+on:
+  push:
+    branches:
+      - main
+      - ci/pipeline
+    tags:
+      - 'v*'
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build-e-testes:
+    name: Validar aplicação e executar testes
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Configurar PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_sqlite, mbstring
+          coverage: none
+
+      - name: Validar composer.json
+        run: composer validate --strict
+
+      - name: Instalar dependências
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Verificar sintaxe PHP
+        run: find src public tests -name "*.php" -print0 | xargs -0 -n1 php -l
+
+      - name: Executar testes PHPUnit
+        run: vendor/bin/phpunit --testdox --log-junit relatorio-testes.xml
+
+      - name: Publicar relatório de testes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-testes
+          path: relatorio-testes.xml
+          if-no-files-found: warn
+
