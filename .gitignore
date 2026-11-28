@@ -8,3 +8,4 @@ composer.phar
 .env
 data/*.sqlite
 .phpunit.cache/
+.phpunit.result.cache
