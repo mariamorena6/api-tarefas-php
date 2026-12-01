@@ -48,9 +48,51 @@ jobs:
           path: relatorio-testes.xml
           if-no-files-found: warn
 
+  seguranca:
+    name: Verificações de Segurança (DevSecOps)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Configurar PHP 8.3 e PHPStan
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_sqlite, mbstring
+          tools: phpstan
+          coverage: none
+
+      - name: Instalar dependências
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Auditoria de vulnerabilidades (Composer Audit)
+        run: composer audit --no-interaction
+
+      - name: Análise estática de código (PHPStan)
+        run: phpstan analyse src public --level=5 --no-progress
+
+      - name: Verificar ausência de arquivo .env versionado
+        run: |
+          if git ls-files --error-unmatch .env >/dev/null 2>&1; then
+            echo "ERRO: O arquivo .env não deve ser versionado no repositório!"
+            exit 1
+          fi
+          echo "OK: Nenhum arquivo .env exposto no Git."
+
+      - name: Scan de segredos e vulnerabilidades (Trivy)
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # v0.35.0
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          scanners: 'vuln,secret'
+          severity: 'HIGH,CRITICAL'
+          exit-code: '0'
+
   publicar-imagem:
     name: Publicar imagem no GHCR
-    needs: build-e-testes
+    needs: [build-e-testes, seguranca]
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
 
@@ -91,6 +133,3 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           build-args: |
             APP_VERSION=${{ github.ref_name }}
-
-
-
