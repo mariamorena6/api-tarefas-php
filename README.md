@@ -3,8 +3,8 @@
 API REST em PHP com um CRUD completo de tarefas e persistência em SQLite, desenvolvida para aplicar práticas de DevOps, CI/CD, conteinerização e DevSecOps.
 
 ## Integrantes
-- Pessoa 1 (Aplicação e Testes) – @mariamorena6
-- Pessoa 2 (CI/CD e Publicação de Imagem) – @Ana-123-Julia
+- Maria Morena da Silva Couto (Aplicação e Testes) – @mariamorena6
+- Ana Julia Cardoso dos Santos  (CI/CD e Publicação de Imagem) – @Ana-123-Julia
 - Jonathan Oliveira Rodrigues (Infraestrutura, DevSecOps e Documentação) – @abc15432
 
 ## Tecnologias e ferramentas
