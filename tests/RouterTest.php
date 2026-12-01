@@ -46,4 +46,10 @@ class RouterTest extends TestCase
         $this->assertSame(200, $status);
         $this->assertCount(1, $dados);
     }
+
+        public function testMetodoNaoSuportadoRetorna405(): void
+    {
+        [$status] = $this->router->handle('PATCH', '/tarefas');
+        $this->assertSame(405, $status);
+    }
 }
